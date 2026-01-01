@@ -1,5 +1,22 @@
 {
   "version": 0,
-  "timeEvents": [],
+  "timeEvents": [
+    {
+      "name": "start",
+      "targetTime": 0
+    },
+    {
+      "name": "title",
+      "targetTime": 6
+    },
+    {
+      "name": "ehud",
+      "targetTime": 8.896957672937807
+    },
+    {
+      "name": "intro_end",
+      "targetTime": 23.15278727141764
+    }
+  ],
   "seed": 3982004301
 }

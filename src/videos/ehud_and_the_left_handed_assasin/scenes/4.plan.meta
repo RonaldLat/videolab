@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "scene4_start",
+      "targetTime": 0
+    },
+    {
+      "name": "hide",
+      "targetTime": 9.2
+    },
+    {
+      "name": "advantage",
+      "targetTime": 19.32347355165065
+    },
+    {
+      "name": "scene4_end",
+      "targetTime": 20.32347355165065
+    }
+  ],
+  "seed": 914529968
+}

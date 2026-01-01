@@ -1,0 +1,14 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "scene2_start",
+      "targetTime": 0
+    },
+    {
+      "name": "scene2_end",
+      "targetTime": 19.535079469196912
+    }
+  ],
+  "seed": 1381854080
+}

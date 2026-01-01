@@ -1,6 +1,6 @@
 import { makeScene2D } from '@motion-canvas/2d/lib/scenes';
 import { Img, Txt, Rect } from '@motion-canvas/2d/lib/components';
-import { all, sequence, waitFor } from '@motion-canvas/core/lib/flow';
+import { all, waitFor, waitUntil } from '@motion-canvas/core/lib/flow';
 import { createRef } from '@motion-canvas/core/lib/utils';
 import { easeInOutCubic } from '@motion-canvas/core/lib/tweening';
 
@@ -14,20 +14,22 @@ export default makeScene2D(function* (view) {
   const eglonRef = createRef<Img>();
   const overlayRef = createRef<Rect>();
 
-  // On-screen text refs
   const evilRef = createRef<Txt>();
   const strengthenedRef = createRef<Txt>();
   const oppressedRef = createRef<Txt>();
   const verseRef = createRef<Txt>();
 
+  // Solid black background to prevent any transparent flash between scenes
+  const blackBg = createRef<Rect>();
+  view.add(<Rect ref={blackBg} width="100%" height="100%" fill="#000000" />);
+
   view.add(
     <>
-      <Img ref={sinRef} src={sinImg} width={1920} height={1080} scale={1.3} opacity={1} />
+      <Img ref={sinRef} src={sinImg} width={1920} height={1080} scale={1.3} opacity={0} />
       <Img ref={oppressionRef} src={oppressionImg} width={1920} height={1080} scale={1.2} opacity={0} />
       <Img ref={eglonRef} src={eglonImg} width={1920} height={1080} scale={1.2} opacity={0} x={100} />
       <Rect ref={overlayRef} width={'100%'} height={'100%'} fill={'rgba(0,0,0,0.4)'} opacity={0} />
 
-      {/* Synced narration text */}
       <Txt ref={evilRef} text="Once again, the Israelites did evil in the eyes of the Lord" fontSize={68} fill="#ffaaaa" opacity={0} y={280} fontFamily="Georgia" shadowBlur={25} textAlign="center" maxWidth={1500} />
       <Txt ref={strengthenedRef} text="So God strengthened Eglon, king of Moab, against them" fontSize={62} fill="#ffffff" opacity={0} y={360} fontFamily="Georgia" shadowBlur={20} textAlign="center" maxWidth={1600} />
       <Txt ref={oppressedRef} text="For 18 long years, the Israelites were oppressed" fontSize={70} fill="#ffddaa" opacity={0} y={440} fontFamily="Georgia" shadowBlur={30} textAlign="center" maxWidth={1500} />
@@ -35,41 +37,47 @@ export default makeScene2D(function* (view) {
     </>
   );
 
-  // Zoom on sin image
-  yield* sinRef().scale(1.15, 6, easeInOutCubic);
-  yield* evilRef().opacity(1, 1.5);
+  // === ONLY 2 MARKERS ===
 
-  // Transition to oppression
+  // Marker 1: Scene starts here
+  yield* waitUntil('scene2_start'); // Place this exactly when you say "Once again, the Israelites..."
+
+  // All animations play in sequence after the scene starts
+  // yield* sinRef().opacity(1, 1);
+  // yield* sinRef().scale(1.15, 5, easeInOutCubic);
+  // yield* evilRef().opacity(1, 1.2);
+
   yield* all(
-    sinRef().opacity(0, 1.5),
-    oppressionRef().opacity(1, 1.5),
+    // sinRef().opacity(0, 1.5),
+    // oppressionRef().opacity(1, 1.5),
   );
-  yield* oppressionRef().scale(1.1, 8, easeInOutCubic);
+  // yield* oppressionRef().scale(1.1, 6, easeInOutCubic);
 
-  // Reveal next texts
-  yield* sequence(
-    0.8,
-    strengthenedRef().opacity(1, 1.2),
-    oppressedRef().opacity(1, 1.5),
-  );
+  // yield* strengthenedRef().opacity(1, 1.2);
+  // yield* oppressedRef().opacity(1, 1.2);
 
-  // Bring in Eglon + verse
   yield* all(
     eglonRef().opacity(0.9, 1.2),
     overlayRef().opacity(1, 1.2),
-    verseRef().opacity(1, 1.2),
+    // verseRef().opacity(1, 1.2),
   );
+  yield* overlayRef().opacity(0.9, 1.2)
+  // yield* waitUntil('ehud'); // Place this exactly when you say "Once again, the Israelites..."
 
-  yield* waitFor(4);
+  // Marker 2: Scene ends here
+  yield* waitUntil('scene2_end'); // Place this right after "...a man who was left-handed" or the pause before the next section
 
-  // Fade out
+  // Fade everything out
   yield* all(
-    oppressionRef().opacity(0, 1),
-    eglonRef().opacity(0, 1),
-    overlayRef().opacity(0, 1),
-    evilRef().opacity(0, 1),
-    strengthenedRef().opacity(0, 1),
-    oppressedRef().opacity(0, 1),
-    verseRef().opacity(0, 1),
+    oppressionRef().opacity(0, 0.8),
+    eglonRef().opacity(0, 0.8),
+    overlayRef().opacity(0, 0.8),
+    evilRef().opacity(0, 0.8),
+    strengthenedRef().opacity(0, 0.8),
+    oppressedRef().opacity(0, 0.8),
+    verseRef().opacity(0, 0.8),
   );
+
+  // Hold black for half a second → guarantees smooth transition to next scene
+  yield* waitFor(0.5);
 });

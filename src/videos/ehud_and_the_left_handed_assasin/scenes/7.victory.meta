@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "scene7_start",
+      "targetTime": 0
+    },
+    {
+      "name": "struck",
+      "targetTime": 26.811234149631204
+    },
+    {
+      "name": "peace",
+      "targetTime": 34.474104826843174
+    },
+    {
+      "name": "scene7_end",
+      "targetTime": 80.7471975857023
+    }
+  ],
+  "seed": 4062005842
+}

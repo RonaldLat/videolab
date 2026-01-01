@@ -1,0 +1,22 @@
+{
+  "version": 0,
+  "timeEvents": [
+    {
+      "name": "scene5_start",
+      "targetTime": 0
+    },
+    {
+      "name": "message",
+      "targetTime": 29.416367985584472
+    },
+    {
+      "name": "thrust_reveal",
+      "targetTime": 40.852308493247484
+    },
+    {
+      "name": "scene5_end",
+      "targetTime": 57.99151733925159
+    }
+  ],
+  "seed": 1264242651
+}
